@@ -1,0 +1,34 @@
+# --- JAVA & DERLENMİŞ DOSYALAR ---
+*.class
+**/target/
+**/bin/
+**/out/
+**/build/
+
+# --- INTELLIJ IDEA ---
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# --- MAVEN / GRADLE ---
+.mvn/
+**/mvnw
+**/mvnw.cmd
+.gradle/
+build/
+
+# --- İŞLETİM SİSTEMLERİ (MAC & WINDOWS) ---
+.DS_Store
+Thumbs.db
+*.swp
+
+# --- DİĞER IDE'LER VE ARAÇLAR ---
+.vscode/
+.settings/
+.project
+.classpath
+/nbproject/
+/nbbuild/
+/dist/
