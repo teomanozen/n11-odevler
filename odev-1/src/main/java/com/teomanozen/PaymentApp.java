@@ -8,32 +8,30 @@ public class PaymentApp {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-        PaymentService paymentService;
 
-        System.out.println("--- Payment System ---");
-        System.out.println("1. Credit Card\n2. Paypal\n3. Apple Pay");
-        System.out.println("Enter your choice: ");
-        int choice = scanner.nextInt();
+        while (true) {
+            System.out.println("--- Payment System ---");
+            System.out.println("1. CreditCard\n2. Paypal\n3. ApplePay");
+            System.out.println("!!! Press 0 for exit !!!");
+            System.out.println("Enter your choice: ");
 
-        if (choice == 1) {
-            CreditCard creditCard = new CreditCard();
-            paymentService = new PaymentService(creditCard);
-        } else if (choice == 2) {
-            Paypal paypal = new Paypal();
-            paymentService = new PaymentService(paypal);
+            String choice = scanner.nextLine();
+            if (choice.equals("0")) break;
+
+            try {
+                Payment payment = PaymentFactory.createPayment(choice);
+                PaymentService paymentService = new PaymentService(payment);
+
+                System.out.println("Enter amount to pay: ");
+                double amount = scanner.nextDouble();
+                scanner.nextLine();
+
+                paymentService.pay(amount);
+            }
+            catch (Exception e) {
+                e.printStackTrace();
+            }
         }
-        else if (choice == 3) {
-            ApplePay applePay = new ApplePay();
-            paymentService = new PaymentService(applePay);
-        }
-        else {
-            System.out.println("Invalid choice");
-            return;
-        }
 
-        System.out.println("Enter amount to pay: ");
-        double amount = scanner.nextDouble();
-
-        paymentService.pay(amount);
     }
 }
